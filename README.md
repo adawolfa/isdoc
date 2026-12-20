@@ -295,7 +295,7 @@ composer require adawolfa/isdoc:^2.0
 
 ### 1. Raise your minimum PHP to 8.4
 
-1.x ran on anything from PHP 7.4 (the earliest releases) up to 8.3; 2.0 requires **`php >=8.4`** and drops everything below. Two 8.4 features are load-bearing with no fallback: **property hooks** (the entire field surface is built on them) and the native **`BcMath\Number`** decimal type. Bump your own `composer.json` and CI matrix (the supported matrix is 8.4 / 8.5) before anything else.
+1.x ran on anything from PHP 7.4 (the earliest releases) up to 8.3; 2.0 requires **`php >=8.4`** and drops everything below. Two 8.4 features are load-bearing with no fallback: **property hooks** (the entire field surface is built on them) and the native **`BcMath\Number`** decimal type. Bump your own `composer.json` and CI matrix (the supported matrix is 8.4 / 8.5 / 8.6) before anything else.
 
 ### 2. Fewer dependencies to carry
 

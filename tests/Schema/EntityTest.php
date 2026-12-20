@@ -234,7 +234,7 @@ final class EntityTest extends TestCase
 
 		self::assertStringContainsString('<Code>CODE</Code>', $xml);
 		self::assertLessThan(strpos($xml, '<ID>2</ID>'), strpos($xml, '<ID>1</ID>'));
-		self::assertSame(1, substr_count($xml, 'xmlns="' . Node::Namespace . '"'));
+		self::assertSame(1, substr_count($xml, 'xmlns="' . Node::NamespaceURI . '"'));
 	}
 
 	public function testReadFromParsedDocument(): void

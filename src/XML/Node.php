@@ -44,7 +44,7 @@ use WeakMap;
 final class Node
 {
 
-	public const string Namespace = 'http://isdoc.cz/namespace/2013';
+	public const string NamespaceURI = 'http://isdoc.cz/namespace/2013';
 
 	/** @var array<class-string, ReflectionClass<Entity>> */
 	private static array $reflections = [];
@@ -102,7 +102,7 @@ final class Node
 	private function __construct(
 		private readonly Element $element,
 		private readonly array   $order = [],
-		private readonly string  $namespace = self::Namespace,
+		private readonly string  $namespace = self::NamespaceURI,
 		private readonly ?string $prefix = null,
 	)
 	{
@@ -133,7 +133,7 @@ final class Node
 	public static function create(
 		string  $name,
 		array   $order = [],
-		string  $namespace = self::Namespace,
+		string  $namespace = self::NamespaceURI,
 		?string $prefix = null,
 	): self
 	{
@@ -303,7 +303,7 @@ final class Node
 			return self::$namespaces[$class];
 		}
 
-		$namespace = self::Namespace;
+		$namespace = self::NamespaceURI;
 		$prefix    = null;
 
 		// Only extensions ever carry a foreign namespace, so non-extension types skip the attribute reflection.
@@ -1021,7 +1021,7 @@ final class Node
 		}
 
 		return $node->namespaceURI === $this->namespace
-			|| ($this->namespace === self::Namespace && $node->namespaceURI === null);
+			|| ($this->namespace === self::NamespaceURI && $node->namespaceURI === null);
 	}
 
 	private static function directText(Element $element): ?string
