@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - master
+      - '1.*'
   pull_request:
     branches:
       - master
+      - '1.*'
 
 jobs:
   test:
@@ -15,17 +17,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: [ '8.0', '8.1', '8.2', '8.3', '8.4' ]
+        php-version: [ '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-version }}
           extensions: bcmath, simplexml, zip
+
+      # Only bin/xsd-schema-make needs it, and every release for PHP 8.0 is blocked by a security advisory.
+      - name: Remove schema generator dependency
+        if: matrix.php-version == '8.0'
+        run: composer remove --dev --no-update nette/php-generator
 
       - name: Install dependencies
         run: composer install --no-progress --prefer-dist
