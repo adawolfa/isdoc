@@ -68,12 +68,6 @@ final class DecoderTest extends TestCase
 
 		$reflection = new ReflectionObject($invoice);
 		$property = $reflection->getProperty('vatApplicable');
-
-		// No effect since PHP 8.1, deprecated since PHP 8.5.
-		if (PHP_VERSION_ID < 80100) {
-			$property->setAccessible(true);
-		}
-
 		$this->assertFalse($property->isInitialized($invoice));
 	}
 

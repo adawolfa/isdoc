@@ -152,7 +152,6 @@ class Property
 			return;
 		}
 
-		$this->makeAccessible();
 		$this->property->setValue($this->instance->getInstance(), $value);
 	}
 
@@ -164,19 +163,10 @@ class Property
 		if ($getter !== null) {
 			$value = $getter();
 		} else {
-			$this->makeAccessible();
 			$value = $this->property->getValue($this->instance->getInstance());
 		}
 
 		return $value;
-	}
-
-	private function makeAccessible(): void
-	{
-		// No effect since PHP 8.1, deprecated since PHP 8.5.
-		if (PHP_VERSION_ID < 80100) {
-			$this->property->setAccessible(true);
-		}
 	}
 
 	public function getClass(): string

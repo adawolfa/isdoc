@@ -13,10 +13,6 @@ use ZipArchive;
 final class MissingMbstringTest extends TestCase
 {
 
-	/**
-	 * @runInSeparateProcess
-	 * @preserveGlobalState disabled
-	 */
 	#[RunInSeparateProcess]
 	#[PreserveGlobalState(false)]
 	public function testSupplementAccessThrows(): void
