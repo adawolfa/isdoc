@@ -152,9 +152,8 @@ class Property
 			return;
 		}
 
-		$this->property->setAccessible(true);
+		$this->makeAccessible();
 		$this->property->setValue($this->instance->getInstance(), $value);
-		$this->property->setAccessible(false);
 	}
 
 	/** @return mixed */
@@ -165,12 +164,19 @@ class Property
 		if ($getter !== null) {
 			$value = $getter();
 		} else {
-			$this->property->setAccessible(true);
+			$this->makeAccessible();
 			$value = $this->property->getValue($this->instance->getInstance());
-			$this->property->setAccessible(false);
 		}
 
 		return $value;
+	}
+
+	private function makeAccessible(): void
+	{
+		// No effect since PHP 8.1, deprecated since PHP 8.5.
+		if (PHP_VERSION_ID < 80100) {
+			$this->property->setAccessible(true);
+		}
 	}
 
 	public function getClass(): string
