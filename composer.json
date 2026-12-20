@@ -16,7 +16,7 @@
 		"ext-simplexml": "*",
 		"ext-zip": "*",
 		"nette/utils": "^3.2|^4.0",
-		"symfony/serializer": "^5.4|^6.0|^7.0"
+		"symfony/serializer": "^5.4.59|^6.4.53|^7.4.27"
 	},
 	"require-dev": {
 		"goetas-webservices/xsd-reader": "^0.3|^0.4",
