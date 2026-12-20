@@ -85,7 +85,10 @@ final class Collection extends Instance
 			throw new RuntimeException("Unable to create reflection of $this->type::\$items.", 0, $exception);
 		}
 
-		$property->setAccessible(true);
+		// No effect since PHP 8.1, deprecated since PHP 8.5.
+		if (PHP_VERSION_ID < 80100) {
+			$property->setAccessible(true);
+		}
 
 		$items = $property->getValue($this->getInstance());
 		assert(is_array($items) || $items instanceof ArrayAccess);
@@ -93,7 +96,6 @@ final class Collection extends Instance
 		$items[] = $item;
 
 		$property->setValue($this->getInstance(), $items);
-		$property->setAccessible(false);
 	}
 
 }

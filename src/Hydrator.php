@@ -268,10 +268,6 @@ final class Hydrator
 				$data = $data->getFirstListElement();
 			}
 
-			if ($data === null) {
-				throw new RuntimeException('List element was expected.');
-			}
-
 		}
 
 		try {

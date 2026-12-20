@@ -34,6 +34,7 @@ class LegalMonetaryTotal extends ISDOC\Schema\Invoice\LegalMonetaryTotal
 
 		foreach ($this->invoice->invoiceLines as $line) {
 
+			/** @var numeric-string $lineValue ensured by Restriction::decimal() */
 			$lineValue = $fn($line);
 
 			$r = strrchr($lineValue, '.');
