@@ -21,9 +21,9 @@
 		"goetas-webservices/xsd-reader": "^0.3|^0.4",
 		"smalot/pdfparser": "^2.12",
 		"symfony/console": "^6.0|^7.0|^8.0",
-		"phpunit/phpunit": "^10.0|^11.0|^12.0",
+		"phpunit/phpunit": "^10.0|^11.0|^12.0|^13.0",
 		"brianium/paratest": "^7.20",
-		"phpstan/phpstan": "^1.12|^2.0",
+		"phpstan/phpstan": "^2.0",
 		"squizlabs/php_codesniffer": "^4.0",
 		"slevomat/coding-standard": "^8.0",
 		"phpstan/phpstan-strict-rules": "^2.0",
@@ -40,7 +40,8 @@
 		}
 	},
 	"suggest": {
-		"smalot/pdfparser": "Support for reading PDF with embedded ISDOC"
+		"smalot/pdfparser": "Support for reading PDF with embedded ISDOC",
+		"ext-mbstring": "Reading supplements (attachments) from ISDOCX files, whose names are matched case-insensitively"
 	},
 	"extra": {
 		"branch-alias": {

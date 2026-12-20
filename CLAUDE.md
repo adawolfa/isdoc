@@ -18,14 +18,14 @@ Schema objects (`Adawolfa\ISDOC\Schema\*`) are thin, lazy **views** over a backi
 
 ```bash
 composer update                 # library repo; lockfile is git-ignored, so update (not install)
-vendor/bin/phpunit              # config in phpunit.xml (testsuite → tests/). 73 tests.
+vendor/bin/phpunit              # config in phpunit.xml (testsuite → tests/). 88 tests.
 vendor/bin/phpstan              # config in phpstan.neon, level max + strict rules, analyzes src + tests
 vendor/bin/phpcs                # config in phpcs.xml, analyzes src + tests
 vendor/bin/phpcbf               # auto-fix phpcs violations
 bin/xsd-schema-make             # regenerate src/Schema/* from the XSD (see Code generation)
 ```
 
-- PHP **≥ 8.4** (CI matrix: 8.4 / 8.5). Required ext: `bcmath`, `dom`, `zip`. **Property hooks** (8.4) and the new **`Dom\` API** (`Dom\XMLDocument`/`Dom\Element`) are load-bearing.
+- PHP **≥ 8.4** (CI matrix: 8.4 / 8.5). Required ext: `bcmath`, `dom`, `zip`. Optional: `mbstring`, only for accessing ISDOCX supplements (`X\Supplement` throws without it). **Property hooks** (8.4) and the new **`Dom\` API** (`Dom\XMLDocument`/`Dom\Element`) are load-bearing.
 - Style (`.editorconfig`): **tabs**, LF line endings, and **no final newline** in `*.php` / `bin/xsd-schema-make` / `composer.json`. `declare(strict_types=1)` on one line with the opening tag. Generated code is normalized by `phpcbf` at the end of generation.
 
 ## Architecture

@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - master
+      - '1.*'
   pull_request:
     branches:
       - master
+      - '1.*'
 
 jobs:
   lint:
@@ -14,7 +16,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2

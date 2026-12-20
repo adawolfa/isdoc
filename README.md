@@ -197,6 +197,8 @@ $bytes  = $supplement->getContents(64 * 1024 * 1024); // allow up to 64 MB
 $handle = $supplement->getStream(64 * 1024 * 1024);   // a read stream you must fclose()
 ~~~
 
+Reading supplement contents requires the `mbstring` extension, because their names are matched case-insensitively. It is optional otherwise; without it, accessing an ISDOCX supplement throws a `SupplementException`.
+
 ## PDF
 
 PDF files with embedded ISDOC are supported. Either use the `.pdf` extension or specify the file format when reading/writing.
@@ -297,7 +299,7 @@ composer require adawolfa/isdoc:^2.0
 
 ### 2. Fewer dependencies to carry
 
-2.0 has **no runtime Composer dependencies** — it parses and serializes with PHP's native `Dom` extension. `symfony/serializer`, `nette/utils` (and, on older 1.x, `doctrine/annotations`) and `ext-simplexml` are gone; the runtime now needs only `ext-bcmath`, `ext-dom`, `ext-zip`, `ext-libxml`. `smalot/pdfparser` stays optional — it is required only for *reading* PDFs with embedded ISDOC. If your own code relied on any of those packages transitively through this library, require them explicitly now.
+2.0 has **no runtime Composer dependencies** — it parses and serializes with PHP's native `Dom` extension. `symfony/serializer`, `nette/utils` (and, on older 1.x, `doctrine/annotations`) and `ext-simplexml` are gone; the runtime now needs only `ext-bcmath`, `ext-dom`, `ext-zip`, `ext-libxml`. `smalot/pdfparser` stays optional — it is required only for *reading* PDFs with embedded ISDOC — and so does `ext-mbstring`, required only for *accessing* ISDOCX supplements. If your own code relied on any of those packages transitively through this library, require them explicitly now.
 
 ### 3. Method accessors became properties
 

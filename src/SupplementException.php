@@ -13,6 +13,11 @@ final class SupplementException extends ISDOC\Exception
 		parent::__construct($message, 0, $previous);
 	}
 
+	public static function mbstringNotAvailable(): self
+	{
+		return new self('Multibyte string support is not available. Please install the "mbstring" PHP extension to read ISDOCX supplements.');
+	}
+
 	public static function zipDoesNotContainFile(string $filename): self
 	{
 		return new self("ISDOCX file does not contain supplement file '$filename'.");
