@@ -16,15 +16,15 @@
 		"ext-simplexml": "*",
 		"ext-zip": "*",
 		"nette/utils": "^3.2|^4.0",
-		"symfony/serializer": "^6.0|^7.0|^8.0"
+		"symfony/serializer": "^6.4.53|^7.4.27|~8.1.15|^8.2.2"
 	},
 	"require-dev": {
 		"goetas-webservices/xsd-reader": "^0.3|^0.4",
 		"smalot/pdfparser": "^2.12",
 		"symfony/console": "^6.0|^7.0|^8.0",
 		"nette/php-generator": "^3.6|^4.0",
-		"phpunit/phpunit": "^10.0|^11.0|^12.0",
-		"phpstan/phpstan": "^1.12|^2.0"
+		"phpunit/phpunit": "^10.0|^11.0|^12.0|^13.0",
+		"phpstan/phpstan": "^2.0"
 	},
 	"autoload": {
 		"psr-4": {
@@ -37,7 +37,8 @@
 		}
 	},
 	"suggest": {
-		"smalot/pdfparser": "Support for reading PDF with embedded ISDOC"
+		"smalot/pdfparser": "Support for reading PDF with embedded ISDOC",
+		"ext-mbstring": "Reading supplements (attachments) from ISDOCX files, whose names are matched case-insensitively"
 	},
 	"extra": {
 		"branch-alias": {

@@ -171,7 +171,7 @@ final class Writer
 
 		} while (!feof($fd));
 
-		if ($size === null || $root === null) {
+		if ($size === null) {
 			throw ISDOC\WriterException::pdfAppendFailed('trailer not located');
 		}
 

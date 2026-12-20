@@ -162,9 +162,16 @@ final class Supplement extends ISDOC\Schema\Invoice\Supplement implements ISDOC\
 
 	/**
 	 * File names are apparently case insensitive, but ZIP is not.
+	 *
+	 * @throws SupplementException
 	 */
 	private function findRealFile(): string
 	{
+		// Optional dependency (see "suggest" in composer.json); a userland polyfill will do as well.
+		if (!function_exists('mb_strtolower')) {
+			throw SupplementException::mbstringNotAvailable();
+		}
+
 		$lName = str_replace('\\', '/', mb_strtolower($this->getFilename()));
 
 		for ($i = 0; $i < $this->zip->numFiles; $i++) {
