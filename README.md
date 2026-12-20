@@ -115,6 +115,8 @@ foreach ($invoice->supplementsList as $supplement) {
 }
 ~~~
 
+Reading supplement contents requires the `mbstring` extension, because their names are matched case-insensitively. It is optional otherwise; without it, accessing an ISDOCX supplement throws a `SupplementException`.
+
 ## FAQ
 
 #### I have a non-conforming ISDOC file that's missing a required value.
